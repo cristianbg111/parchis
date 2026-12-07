@@ -110,3 +110,25 @@ body.playing .board-wrap{margin-bottom:3px}
 /* V1.14: compact outlines preserve separation in rectangular track cells. */
 .piece.movable .halo{stroke-width:2}.piece.chosen .halo{stroke-width:2.5}
 @keyframes pulse{50%{stroke-width:2.7;fill-opacity:.6}}
+
+
+/* V1.15 — touch friendly controls and larger square action buttons. */
+button,.piece,[data-destination],summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+button{border-radius:12px;min-height:58px;padding:16px 18px;font-weight:800;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(47,28,12,.12);transition:opacity .12s,transform .08s,box-shadow .12s}
+button:active:not(:disabled){transform:translateY(2px) scale(.995);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.16),0 3px 8px rgba(47,28,12,.12)}
+button:disabled{box-shadow:none}
+.small{min-height:50px;padding:10px 14px;border-radius:12px}
+.big{min-height:82px;padding:18px 18px;font-size:1.3rem;line-height:1.08}
+.primary.big{border-radius:10px}
+.action-main .primary.big,#roll,#confirmMove,#start,#create,#join,#joinInvite{display:flex;align-items:center;justify-content:center;text-align:center;min-height:88px;padding:18px 14px;font-size:1.36rem;font-weight:900;border-radius:10px}
+body.playing .action-main .primary{min-height:86px;font-size:1.28rem;padding:14px 10px;border-radius:10px}
+.action-line{align-items:stretch}
+.action-main{display:flex;flex-direction:column;justify-content:center}
+.board-actions .move-buttons button{min-height:60px;font-size:1.02rem;padding:10px 8px;border-radius:12px}
+.emoji-row button{min-width:58px;min-height:58px;padding:10px;font-size:1.55rem;border-radius:14px}
+.swatches button{min-height:58px}
+.player button.small,.split button,.header-actions button{min-height:50px}
+button, .piece.movable .hit, [data-destination]{cursor:pointer}
+.destination [fill="transparent"]{pointer-events:all}
+@media(max-width:730px){button{min-height:56px;padding:15px 16px}.big{min-height:80px;font-size:1.24rem}.action-main .primary.big,#roll,#confirmMove{min-height:84px;font-size:1.26rem}.board-actions .move-buttons button{min-height:58px;font-size:.98rem}.emoji-row button{min-width:56px;min-height:56px}.small{min-height:48px}}
+@media(max-width:390px){.action-main .primary.big,#roll,#confirmMove{min-height:78px;font-size:1.18rem;padding:12px 8px}.board-actions .move-buttons button{min-height:54px;font-size:.92rem;padding:8px 4px}}
