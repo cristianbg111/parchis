@@ -1,4 +1,4 @@
-/* Parchís PipiPepi — motor compartido, sin dependencias. */
+/* Parchís PepiPimpi — motor compartido, sin dependencias. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PipiEngine=factory();})(typeof self!=='undefined'?self:this,function(){
 'use strict';
 var COLORS=['yellow','blue','red','green'], START=[4,21,38,55], SAFE=[4,11,16,21,28,33,38,45,50,55,62,67], GOAL=71;
