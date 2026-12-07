@@ -80,3 +80,29 @@ body.playing #notice{bottom:15px;bottom:calc(15px + env(safe-area-inset-bottom))
 @media (max-width:730px) and (orientation:portrait) and (max-height:700px){
  body.board-expanded .board-wrap{max-width:calc(100vh - 315px);max-width:calc(var(--play-height,100vh) - 315px);min-width:74%}
 }
+
+/* V1.11 — original illustrated premium board, no external artwork or fonts. */
+body[data-theme=light]{--bg:#fff0d6;--card:#fff9ed;--ink:#57351e;--muted:#735038;--edge:#dec19b;--green:#167b25;--blue:#245f9f;background:radial-gradient(ellipse at 50% 0,#fff9e9 0,#ffe9c6 56%,#f8deb4 100%);background-attachment:fixed}
+body[data-theme=light] #brand{width:max-content;max-width:100%;padding:5px 12px 7px;background:linear-gradient(#ffd68b,#e99c40);border:1px solid #bd782d;border-radius:10px;box-shadow:inset 0 1px 0 #fff0c2,0 3px 0 #b86f2c;color:#633716;text-shadow:0 1px #fff3d4;align-items:center;text-align:center;flex-grow:0}
+body[data-theme=light] #brand strong{color:#982348}
+body[data-theme=light] #brand>span:last-child{font-weight:900}
+body[data-theme=light] .logo{color:#a2264c;text-shadow:0 2px #fff5d5,0 4px #dca35b55;background:linear-gradient(#ffe4a8,#f0a94f);border:2px solid #c17a31;border-radius:20px;padding:12px 4px 16px;box-shadow:inset 0 2px #fff4d8,0 5px 0 #b87731;margin-bottom:20px}
+body[data-theme=light] .logo-art span{border:2px solid #fff4d0;box-shadow:inset 0 3px 7px #fff8,0 4px 0 #74431f66}
+body[data-theme=light] .turn.mine{background:linear-gradient(#edffd4,#c8efa8);color:#144d19;border-color:#339530;box-shadow:inset 0 1px #fff9}
+body[data-theme=light] button:not(.secondary):not(.bluebtn):not(.danger):not(:disabled){background:linear-gradient(#38a52c,#14731b);border:1px solid #21771a;box-shadow:inset 0 1px 0 #ffffff60,0 2px 0 #0b591a}
+body[data-theme=light] button.bluebtn:not(:disabled){background:linear-gradient(#397fb9,#245890);box-shadow:inset 0 1px 0 #ffffff60,0 2px 0 #1b4876}
+body[data-theme=light] .secondary{background:linear-gradient(#fffdf6,#f8ebd3);box-shadow:0 2px 0 #e0c3a2,inset 0 1px #fff}
+body[data-theme=light] .board-actions{background:linear-gradient(#fffdf6,#fff2d9);border-color:#d6b486;box-shadow:inset 0 1px white,0 2px 4px #92642e22}
+body[data-theme=light] .dice{background:linear-gradient(145deg,#fff,#eee5d7);border-color:#c49c69;box-shadow:0 3px 0 #a96d38,inset 0 1px #fff}
+.board{border-radius:8px;box-shadow:0 2px 3px #8b551744;isolation:isolate}
+body.playing .board-wrap{margin-bottom:3px}
+.piece.movable .halo{stroke:#fff9c8;stroke-width:3.2;fill:#fff6a2;fill-opacity:.52}
+.piece.chosen .halo{stroke:#183b98;stroke-width:4;fill:#fff;fill-opacity:.85}
+@media(max-width:480px){body.playing[data-theme=light] #brand{font-size:.92rem;padding:4px 7px 5px;flex:0 1 auto}body.playing[data-theme=light] #brand>span:last-child{line-height:1.04}body.playing[data-theme=light] #brand strong{display:block;font-size:1.06em}body.playing .header-actions button{margin-left:2px;padding-left:5px;padding-right:5px}}
+
+/* V1.12: lightweight feedback without blocking the board. */
+.motion-landing{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border:2px solid #e8b13f;border-radius:12px;background:#fff2c3;color:#563800;font-weight:900;font-size:clamp(14px,4vw,25px);white-space:nowrap;box-shadow:0 3px 9px #65432155;pointer-events:none;animation:motionLanding .8s ease-out both}@keyframes motionLanding{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-65%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.motion-landing{animation:none}}
+
+.motion-star{position:absolute;z-index:9;color:#ffdf53;font-size:25px;text-shadow:0 1px 3px #8e6110;pointer-events:none;animation:motionStar .7s ease-out both}@keyframes motionStar{0%{opacity:0;transform:scale(.3) translateY(8px)}40%{opacity:1;transform:scale(1.3) translateY(-10px)}100%{opacity:0;transform:scale(.8) translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){.motion-star{display:none}}

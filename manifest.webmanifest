@@ -1,1 +1,27 @@
-{"id":"./","name":"Parchís PepiPimpi","short_name":"PepiPimpi","description":"Parchís familiar online y contra la máquina","lang":"es","start_url":"./","scope":"./","display":"standalone","background_color":"#fff3df","theme_color":"#fff3df","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": "./",
+  "name": "Parchís PepiPimpi",
+  "short_name": "PepiPimpi",
+  "description": "Parchís familiar online y contra la máquina",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3df",
+  "theme_color": "#fff3df",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}
