@@ -23,11 +23,11 @@ body.playing #brand{font-size:1rem;flex:1 1 155px;min-width:0;line-height:1.12}
 body.playing .brand-pieces{display:none}
 body.playing .header-actions{flex-direction:row;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:3px;margin-left:auto}
 body.playing .header-actions button{min-height:44px;font-size:.81rem;padding:5px 9px;margin:0 0 0 3px;white-space:nowrap}
-body.playing main{max-width:1440px;padding:3px 4px 20px}
+body.playing main{max-width:1480px;padding:2px 2px 18px}
 body.playing .turn{padding:7px 4px;margin:0 0 5px;border-radius:10px;font-size:1.05rem;line-height:1.25;overflow-wrap:break-word}
-body.playing .game-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.6fr);gap:8px;align-items:start}
-body.playing .board-card{padding:0;margin:0;border:0;border-radius:6px;box-shadow:none;background:none;min-width:0;align-self:start}
-body.playing .board-wrap{width:100%;max-width:900px;margin:0 auto;aspect-ratio:auto;position:relative}
+body.playing .game-layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(250px,.48fr);gap:6px;align-items:start}
+body.playing .board-card{padding:0;margin:0;border:0;border-radius:4px;box-shadow:none;background:none;min-width:0;align-self:start}
+body.playing .board-wrap{width:min(100vw,100%);max-width:980px;margin:0 auto;aspect-ratio:auto;position:relative}
 body.playing .board{display:block;width:100%;height:auto;max-width:100%;overflow:hidden}
 body.playing .game-layout .side{display:block;min-width:0;width:100%}
 body.playing .side .card{padding:10px;margin-bottom:8px;border-radius:12px;min-width:0;width:100%}
@@ -44,7 +44,7 @@ body.playing .board-actions .move-buttons button{min-width:0;min-height:44px;fon
 body.playing .controls .event{min-height:0;margin:3px 0}
 body.playing .controls .status,body.playing .controls .clock{margin:2px 0;font-size:.8rem}
 body.board-expanded .game-players,body.board-expanded .game-extra,body.board-expanded .controls{display:none!important}
-body.board-expanded .board-wrap{max-width:900px}
+body.board-expanded .board-wrap{max-width:1020px}
 @media (max-width:730px) and (orientation:portrait){
  body.playing header{padding:4px 6px}
  body.playing .game-layout{display:block}
@@ -54,18 +54,18 @@ body.board-expanded .board-wrap{max-width:900px}
  body.playing .game-players .players{grid-template-columns:repeat(2,minmax(0,1fr))}
  /* Full width by default. In expanded view fit the square into the viewport
     where practical, keeping a readable minimum and permitting scroll on short screens. */
- body.board-expanded .board-wrap{max-width:calc(100vh - 245px);max-width:calc(var(--play-height,100vh) - 245px);min-width:78%;}
+ body.board-expanded .board-wrap{max-width:calc(100vh - 228px);max-width:calc(var(--play-height,100vh) - 228px);min-width:80%;}
 }
 @media (max-width:390px){body.playing #brand{flex:1 1 110px;font-size:.91rem}body.playing .header-actions button{font-size:.72rem;padding:5px 5px}body.playing .turn{font-size:.97rem}body.playing .board-actions .move-buttons button{font-size:.8rem}}
 @media (orientation:landscape) and (max-height:680px){
  body.playing header{min-height:46px;padding:2px 6px}
  body.playing .turn{padding:4px;margin-bottom:4px;font-size:.94rem}
  body.playing .game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,.9fr);gap:6px}
- body.playing .board-wrap{max-width:calc(100vh - 91px);max-width:calc(var(--play-height,100vh) - 91px);min-width:0}
+ body.playing .board-wrap{max-width:calc(100vh - 84px);max-width:calc(var(--play-height,100vh) - 84px);min-width:0}
  body.playing .side .card{padding:7px}
  body.playing .board-actions .move-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:731px) and (min-height:681px){body.playing .board-wrap{max-width:calc(100vh - 105px);max-width:calc(var(--play-height,100vh) - 105px)}body.board-expanded .game-layout{grid-template-columns:minmax(0,1fr) minmax(260px,.45fr)}}
+@media (min-width:731px) and (min-height:681px){body.playing .board-wrap{max-width:calc(100vh - 96px);max-width:calc(var(--play-height,100vh) - 96px)}body.board-expanded .game-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.42fr)}}
 /* Safe areas; standard padding above remains the fallback for older browsers. */
 body.playing header{padding-left:calc(6px + env(safe-area-inset-left));padding-right:calc(6px + env(safe-area-inset-right));padding-top:calc(4px + env(safe-area-inset-top))}
 body.playing main{padding-left:calc(4px + env(safe-area-inset-left));padding-right:calc(4px + env(safe-area-inset-right));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -74,11 +74,11 @@ body.playing #notice{bottom:15px;bottom:calc(15px + env(safe-area-inset-bottom))
 @media (min-width:731px) and (max-width:1000px) and (orientation:portrait){
  body.playing .game-layout{display:block}
  body.playing .board-card{margin-bottom:5px}
- body.playing .board-wrap{max-width:calc(100vh - 105px);max-width:calc(var(--play-height,100vh) - 105px)}
- body.board-expanded .board-wrap{max-width:calc(100vh - 255px);max-width:calc(var(--play-height,100vh) - 255px)}
+ body.playing .board-wrap{max-width:calc(100vh - 96px);max-width:calc(var(--play-height,100vh) - 96px)}
+ body.board-expanded .board-wrap{max-width:calc(100vh - 236px);max-width:calc(var(--play-height,100vh) - 236px)}
 }
 @media (max-width:730px) and (orientation:portrait) and (max-height:700px){
- body.board-expanded .board-wrap{max-width:calc(100vh - 315px);max-width:calc(var(--play-height,100vh) - 315px);min-width:74%}
+ body.board-expanded .board-wrap{max-width:calc(100vh - 296px);max-width:calc(var(--play-height,100vh) - 296px);min-width:76%}
 }
 
 /* V1.11 — original illustrated premium board, no external artwork or fonts. */
@@ -132,3 +132,21 @@ button, .piece.movable .hit, [data-destination]{cursor:pointer}
 .destination [fill="transparent"]{pointer-events:all}
 @media(max-width:730px){button{min-height:56px;padding:15px 16px}.big{min-height:80px;font-size:1.24rem}.action-main .primary.big,#roll,#confirmMove{min-height:84px;font-size:1.26rem}.board-actions .move-buttons button{min-height:58px;font-size:.98rem}.emoji-row button{min-width:56px;min-height:56px}.small{min-height:48px}}
 @media(max-width:390px){.action-main .primary.big,#roll,#confirmMove{min-height:78px;font-size:1.18rem;padding:12px 8px}.board-actions .move-buttons button{min-height:54px;font-size:.92rem;padding:8px 4px}}
+
+/* V1.16 — dado pulsable sin cambiar su aspecto de dado. */
+body.playing .action-line button#dice{appearance:none;-webkit-appearance:none;display:grid;align-self:center;flex-shrink:0;min-height:0;min-width:0;background:#fff;border:3px solid #c8b7a0;border-radius:12px;box-shadow:0 3px 0 #0002;opacity:1;letter-spacing:0;cursor:default}
+body.playing[data-theme=light] .action-line button#dice{background:linear-gradient(145deg,#fff,#eee5d7);border-color:#c49c69;box-shadow:0 3px 0 #a96d38,inset 0 1px #fff}
+body.playing .action-line button#dice:not(:disabled){cursor:pointer;outline:2px solid #26853c;outline-offset:2px}
+body.playing .action-line button#dice:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+body.playing .action-line button#dice:focus-visible{outline:3px solid #db8830;outline-offset:3px}
+
+
+/* V1.17 — tablero XL y fichas más grandes. */
+body.playing .board-card{margin-bottom:2px}
+body.playing .board-wrap{padding:0}
+body.playing .board{filter:none}
+.piece .hit{transform-box:fill-box;transform-origin:center;transform:scale(1.14)}
+.piece text{font-weight:900;letter-spacing:-.01em}
+body.playing .controls{margin-top:0}
+@media (max-width:730px){body.playing main{padding:1px 1px 16px}body.playing .board-card{padding:0}.card{border-radius:16px}body.playing .board-wrap{width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 2px);max-width:100%}}
+@media (orientation:landscape) and (max-height:680px){body.playing .game-layout{grid-template-columns:minmax(0,1.08fr) minmax(210px,.82fr);gap:4px}}
