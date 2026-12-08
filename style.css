@@ -260,3 +260,56 @@ body[data-quality=light] .lounge125 .lounge-mini,body[data-quality=light] .loung
 .lounge125 button.lounge-die,.lounge125 button.lounge-die.lounge-die-roll{animation:none;transform:translate(-50%,-50%) rotate(-12deg)}.lounge-die span{display:block;animation:loungeFaceIdle 3s ease-in-out infinite}.lounge-die-roll span{animation:loungeFaceRoll .22s ease-in-out infinite}@keyframes loungeFaceIdle{50%{transform:translateY(-3px) rotate(9deg)}}@keyframes loungeFaceRoll{50%{transform:translateY(-8px) rotate(24deg)}}.lounge-low .lounge-die:not(.lounge-die-roll) span{animation:none!important}@media(prefers-reduced-motion:reduce){.lounge-die span{animation:none!important}}
 /* Override the inherited classic theme only in the lounge. */
 #familyLounge button.secondary{background:#183c49;color:#fff2d6;border:1px solid #ab8c58;box-shadow:0 2px 0 #09232d,inset 0 1px #ffffff18}#familyLounge .lounge-colors button{background:#173c49;color:#fff4db;border:1px solid #74919c;box-shadow:0 2px 0 #09232d}#familyLounge .lounge-colors button.selected{border:2px solid #f0cb79;background:#385d50;box-shadow:0 0 10px #eac67e38}#familyLounge .lounge-social .emoji-row button{background:#193b49;border:1px solid #8c7956;color:#fff;box-shadow:0 2px 0 #09232d}#familyLounge button#loungeDie{background:linear-gradient(#fffdf1,#e9d8b8);color:#203a40;border:2px solid #d5bd8d;box-shadow:0 5px 0 #9e7945,0 7px 12px #0006}#familyLounge .lounge-colors button:disabled{opacity:.55}
+
+/* V1.26: compact family lounge only. No global or in-game layout changes. */
+body.compact-lounge{overflow-x:hidden;background:#102e3b;background:radial-gradient(ellipse at 50% 0%,#32646c,#102e3b 68%,#0b202e)}
+body.compact-lounge header{position:relative;max-width:570px;min-height:56px;padding:5px 54px 7px;display:flex;justify-content:center;align-items:center;color:#ffdc91;flex-wrap:nowrap}
+body.compact-lounge #brand{width:auto;max-width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:0 2px #50351b;color:#e5cb96;align-items:center;text-align:center;font-size:19px;line-height:1.04;font-weight:900;flex:0 1 auto}
+body.compact-lounge #brand .brand-pieces{display:none}
+body.compact-lounge #brand strong{display:inline;color:#ffdc91;font-weight:900}
+body.compact-lounge .header-actions{position:absolute;left:0;right:0;top:0;bottom:0;display:block;pointer-events:none;margin:0}
+body.compact-lounge .header-actions button{pointer-events:auto;position:absolute;top:5px;width:44px;height:44px;min-height:44px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border:1px solid #ad8b54;border-radius:12px;background:#1a414e;color:#ffe1a0;box-shadow:0 2px 0 #09232d}
+body.compact-lounge #menuHome{left:6px}body.compact-lounge #settings{right:6px}
+body.compact-lounge main{max-width:590px;padding:0 6px 6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+body.compact-lounge .lounge125{max-width:570px;margin:0 auto;padding:10px 10px 8px;border-radius:19px}
+body.compact-lounge .lounge-top h1{font-size:23px;letter-spacing:-.025em;line-height:1.12;margin:0 0 5px;text-shadow:0 2px #50351b}
+body.compact-lounge .lounge-top .lounge-count{font-size:13px;padding:4px 11px;margin:0;line-height:1.25}
+body.compact-lounge #conn{font-size:12px;line-height:1.2;margin:4px 0 0}
+body.compact-lounge .lounge-table{height:184px;height:calc(var(--play-height, 700px)*.25);min-height:150px;max-height:215px;margin:4px auto;max-width:400px}
+body.compact-lounge .lounge-seat{width:31%;height:calc(50% - 5px);min-height:0;padding:3px 2px;border-radius:10px;overflow:hidden}
+body.compact-lounge .lounge-seat strong{font-size:12px;line-height:1.13;margin:4px 0 2px;max-width:100%;word-break:normal;overflow-wrap:break-word}
+body.compact-lounge .lounge-seat-status{font-size:11px;line-height:1.12}
+body.compact-lounge .lounge-seat .lounge-pawn{width:24px;height:24px}
+body.compact-lounge .lounge-center{width:34%;max-width:132px}
+body.compact-lounge .lounge-mascot{font-size:21px;top:-23px}
+body.compact-lounge #loungeDie{width:46px;height:46px;min-height:46px;font-size:35px;line-height:41px}
+body.compact-lounge .lounge-wait{display:flex;align-items:center;justify-content:center;min-height:30px;margin:0 0 5px}
+body.compact-lounge .lounge-hint{min-height:0;font-size:12px;line-height:1.3;margin:0;max-width:90%}
+body.compact-lounge .lounge-dots{height:auto;white-space:nowrap;margin-left:4px;line-height:1}
+body.compact-lounge .lounge-dots i{width:4px;height:4px;margin:1px}
+body.compact-lounge .lounge-label{margin:0 0 4px;font-size:14px;line-height:1.2}
+body.compact-lounge .lounge-colors{margin:0 -2px 6px}
+body.compact-lounge .lounge-colors button{min-height:56px;margin:0 2px;padding:4px 1px;font-size:12px;line-height:1.15;border-radius:10px}
+body.compact-lounge .lounge-colors .lounge-pawn{width:24px;height:24px}
+body.compact-lounge .lounge-colors button span:last-child{margin-top:5px}
+body.compact-lounge #start{min-height:49px;font-size:19px;line-height:1.2;padding:8px;margin:0 0 5px;border-radius:11px}
+body.compact-lounge #familySolo{min-height:46px;font-size:15px;line-height:1.2;padding:6px;margin:0 0 5px;border-radius:11px}
+body.compact-lounge .lounge-social{padding-top:4px;margin-top:3px}
+body.compact-lounge .lounge-social h2{font-size:12px;margin:1px 0 4px}
+body.compact-lounge .lounge-social .emoji-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:0;margin:0 -1px}
+body.compact-lounge .lounge-social .emoji-row button{flex:1 1 44px;max-width:54px;min-width:0;min-height:44px;height:44px;padding:3px 0;margin:0 1px;font-size:22px;border-radius:10px}
+body.compact-lounge .lounge-footline{display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:3px}
+body.compact-lounge .lounge-footline p{font-size:11px;line-height:1.2;margin:0 5px 0 0}
+body.compact-lounge #help{flex-shrink:0;min-height:44px;font-size:12px;padding:4px 7px;margin:0}
+body.compact-lounge .footer{font-size:10px;line-height:1.2;margin-top:3px}
+/* Short screens keep core controls accessible; scrolling remains possible if needed. */
+@media(max-height:700px){body.compact-lounge .lounge-table{min-height:144px;max-height:172px}body.compact-lounge .lounge125{padding-top:7px}body.compact-lounge .lounge-wait{min-height:24px}body.compact-lounge .lounge-top h1{font-size:21px}body.compact-lounge .lounge-seat strong{font-size:11px}body.compact-lounge .lounge-seat-status{font-size:10px}}
+@media(max-width:350px){body.compact-lounge header{padding-left:52px;padding-right:52px}body.compact-lounge #brand{font-size:17px}body.compact-lounge .lounge125{padding-left:7px;padding-right:7px}body.compact-lounge .lounge-colors button{font-size:11px}body.compact-lounge .lounge-seat strong{font-size:11px}}
+@media(orientation:landscape) and (max-height:550px) and (min-width:560px){body.compact-lounge header,body.compact-lounge main{max-width:840px}body.compact-lounge .lounge125{max-width:820px;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'top top' 'table actions' 'wait social' 'foot foot';column-gap:12px;align-items:center}body.compact-lounge .lounge-top{grid-area:top;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}body.compact-lounge .lounge-top h1,body.compact-lounge .lounge-top .lounge-count,body.compact-lounge #conn{margin:0 6px 4px}body.compact-lounge .lounge-table{grid-area:table;width:100%;height:150px;margin:3px auto}body.compact-lounge .lounge-actions{grid-area:actions}body.compact-lounge .lounge-wait{grid-area:wait}body.compact-lounge .lounge-social{grid-area:social}body.compact-lounge .footer{grid-area:foot}}
+body.compact-lounge #familyHint{margin:0;min-height:0}
+body.compact-lounge .lounge-social-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;text-align:left}
+body.compact-lounge .lounge-social-head h2{margin:0 6px 0 0}
+body.compact-lounge .lounge-die-hint{margin:4px 0 0;font-size:11px;line-height:1.2}
+body.compact-lounge .lounge-seat strong{max-height:2.26em;overflow:hidden}
+@media(max-height:700px) and (orientation:portrait){body.compact-lounge .lounge-table{height:144px;min-height:144px;max-height:144px}body.compact-lounge .lounge-wait{margin-bottom:3px}body.compact-lounge .lounge-die-hint{margin-top:3px}body.compact-lounge .lounge125{padding-bottom:5px}body.compact-lounge .lounge-colors{margin-bottom:4px}body.compact-lounge .lounge-social{margin-top:0}}
+@supports(padding:max(0px)){body.compact-lounge header{padding-left:max(54px,calc(env(safe-area-inset-left) + 52px));padding-right:max(54px,calc(env(safe-area-inset-right) + 52px))}body.compact-lounge #menuHome{left:max(6px,env(safe-area-inset-left))}body.compact-lounge #settings{right:max(6px,env(safe-area-inset-right))}body.compact-lounge main{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}}
