@@ -150,3 +150,6 @@ body.playing .board{filter:none}
 body.playing .controls{margin-top:0}
 @media (max-width:730px){body.playing main{padding:1px 1px 16px}body.playing .board-card{padding:0}.card{border-radius:16px}body.playing .board-wrap{width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 2px);max-width:100%}}
 @media (orientation:landscape) and (max-height:680px){body.playing .game-layout{grid-template-columns:minmax(0,1.08fr) minmax(210px,.82fr);gap:4px}}
+
+/* V1.18 — sala de encuentro */
+.family-lobby #start{min-height:88px;font-size:1.55rem;border-radius:10px;margin-bottom:12px}.family-empty{padding:13px;margin-top:8px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:.92rem}.family-lobby #familyCount{font-weight:800}.family-lobby #familyHint{margin:8px 0 15px}
