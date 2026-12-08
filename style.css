@@ -357,7 +357,7 @@ body.solo-lobby .solo-practice .footer{margin-top:7px;font-size:11px}
 @media(max-height:600px){body.solo-lobby .solo-practice{padding:8px}body.solo-lobby .solo-practice h1{font-size:21px;margin-bottom:3px}body.solo-lobby .solo-practice .player{padding:4px;min-height:48px}body.solo-lobby #start{min-height:56px;font-size:20px}}
 @media(orientation:landscape) and (max-height:550px) and (min-width:560px){body.solo-lobby .solo-practice{max-width:760px}body.solo-lobby .solo-practice .players{grid-template-columns:repeat(2,minmax(0,1fr))}body.solo-lobby .solo-practice #start{min-height:54px}}
 
-/* V1.29 Premium Worlds — the selector is one row; no extra confirmation. */
+/* V1.30 Christmas Magic — upgraded world styling and animated Santa goal. */
 .world-selector{display:flex;align-items:center;text-align:left;width:100%;margin:4px 0 6px;padding:4px 10px;min-height:44px;border:1px solid #bca069;background:#173c49;color:#fff4d6;border-radius:10px;box-shadow:0 2px 0 #09232d}
 .world-selector>span:first-child{font-size:23px;margin-right:8px;flex-shrink:0}.world-selector>span:last-child{font-size:25px;margin-left:5px}.world-selector-label{flex:1;min-width:0;line-height:1.1}.world-selector-label small{display:block;color:#e3cca0;font-size:10px;font-weight:600}.world-selector-label strong{display:block;font-size:14px;overflow-wrap:break-word}
 #familyLounge #worldPick{background:#173c49;color:#fff4d6;border-color:#c8a86c}
@@ -372,3 +372,25 @@ body[data-world=christmas] .lc-panel{background:linear-gradient(#1b6453,#133248)
 @media(max-height:500px) and (orientation:portrait){body.compact-lounge:not(.solo-lobby) .lounge-table{height:122px;min-height:122px;max-height:122px}body.compact-lounge:not(.solo-lobby) .lounge-seat strong{font-size:12px}body.compact-lounge:not(.solo-lobby) #start{min-height:53px}body.compact-lounge:not(.solo-lobby) .lounge-top h1{font-size:19px}body.compact-lounge:not(.solo-lobby) .lounge-wait{min-height:20px}}
 body[data-world=christmas] .world-ambient span{animation:worldSnow 6s linear infinite}body[data-world=space] .world-ambient span{animation:worldLamp 3s ease-in-out infinite} @keyframes worldSnow{0%{opacity:0;transform:translate(-5px,-20px)}20%{opacity:.55}90%{opacity:.5}100%{opacity:0;transform:translate(12px,28px)}}
 @media(prefers-reduced-motion:reduce){.world-ambient span{animation:none!important}}
+
+
+body[data-world=christmas] .world-ambient{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 30%,rgba(255,255,255,.03));border-radius:14px}
+body[data-world=christmas] .world-ambient span{animation:worldSnow 6.5s linear infinite;color:#f6fdff;text-shadow:0 1px 4px rgba(10,45,62,.55)}
+.world-sleigh,.world-bell{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.world-sleigh{font-size:24px;left:-12%;top:16%;animation:worldSleigh 13s linear infinite;color:#fff}
+.world-sleigh-back{font-size:20px;top:13%;animation-duration:13s;animation-delay:-.35s;opacity:.85}
+.world-bell{font-size:18px;right:10%;top:14%;animation:worldBell 2.5s ease-in-out infinite}
+.world-bell.bell-b{right:17%;top:73%;animation-delay:-1.2s}
+.santa-goal .santa-bob{animation:santaBob 2.7s ease-in-out infinite;transform-origin:center}
+.santa-goal .santa-wave{animation:santaWave 1.45s ease-in-out infinite;transform-origin:10px -2px}
+.santa-goal .santa-star{animation:santaSpark 1.8s ease-in-out infinite}
+.santa-goal .santa-star-b{animation-delay:-.9s}
+.santa-goal .santa-snow circle{fill:#fff;opacity:.8;animation:santaSnow 3.8s linear infinite}
+.santa-goal .santa-snow circle:nth-child(2){animation-delay:-.8s}.santa-goal .santa-snow circle:nth-child(3){animation-delay:-1.6s}.santa-goal .santa-snow circle:nth-child(4){animation-delay:-2.4s}
+@keyframes santaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes santaWave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(22deg)}}
+@keyframes santaSpark{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes santaSnow{0%{transform:translateY(-1px);opacity:.1}20%{opacity:.9}100%{transform:translateY(14px);opacity:.05}}
+@keyframes worldSleigh{0%{transform:translateX(0) translateY(0) rotate(-8deg);opacity:0}8%{opacity:.95}50%{transform:translateX(58vw) translateY(-12px) rotate(4deg);opacity:1}100%{transform:translateX(116vw) translateY(2px) rotate(7deg);opacity:0}}
+@keyframes worldBell{0%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(-10deg) translateY(-2px)}75%{transform:rotate(10deg) translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.world-sleigh,.world-bell{display:none!important}.santa-goal .santa-bob,.santa-goal .santa-wave,.santa-goal .santa-star,.santa-goal .santa-snow circle{animation:none!important}}
