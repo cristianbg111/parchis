@@ -491,3 +491,43 @@ body.playing[data-world=christmas] .turn{background:#173e39;color:#fff4d7;border
 @keyframes house-snowfall{0%{transform:translate(0,0)}50%{transform:translate(3px,90px)}100%{transform:translate(0,180px)}}
 body[data-motion=off] .house-snow{display:none}
 @media(prefers-reduced-motion:reduce){.house-snow{display:none}.house-snow g{animation:none}}
+
+/* V2.4 Easy Play: high-contrast numbers, accessible action dock and match info. */
+.turn-pawn-art .pawn-number{font-size:17px;font-weight:900;fill:#fff;stroke:#18212b;stroke-width:1.55;stroke-linejoin:round;paint-order:stroke fill;dominant-baseline:central;transform:translateY(-3.35px)}
+.turn-pawn-art .themed-number{transform:translateY(-6.2px)}
+.piece.unavailable{opacity:.82}
+body.playing .play-dock .action-line{min-height:78px;gap:8px;align-items:center}
+body.playing .play-dock .action-line button#dice{width:78px;height:78px;flex:0 0 78px;padding:8px;gap:5px;margin:0 3px 0 0}
+body.playing .play-dock #dice.die-3d{background:transparent;box-shadow:none!important;border-color:transparent}
+body.playing .play-dock .cube-stage{transform:scale(1.45)}
+body.playing .play-dock .action-main .primary{min-height:78px;font-size:25px;line-height:1.12;padding:9px 5px;font-weight:900}
+body.playing .play-dock .move-buttons button{font-size:18px;min-height:50px;line-height:1.1}
+body.playing .play-dock .game-reactions .emoji-row button{font-size:30px;min-height:51px;height:51px;padding:1px;line-height:1.1}
+body.playing .play-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:1.2;color:#fff4d9;padding:1px 5px 2px}
+body.playing .play-status .status,body.playing .play-status .clock{font-size:12px;color:#fff4d9;margin:1px 5px;font-weight:650}
+body.playing .play-status [hidden]{display:none!important}
+body.playing #roll.roll-attention:not(:disabled){position:relative;overflow:hidden;background:linear-gradient(145deg,#368e38,#1c6526);border:2px solid #fbe297;color:white;box-shadow:0 0 0 2px #e8c66d,0 0 14px #f4d78688;animation:easyRollGlow 2.8s ease-in-out infinite}
+body.playing #roll.roll-attention:not(:disabled):after{content:'';position:absolute;top:-50%;bottom:-50%;width:32%;left:-55%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-22deg);pointer-events:none;animation:easyRollShine 3.4s ease-in-out infinite}
+body.playing #dice.dice-attention:not(:disabled){outline:2px solid #e8c66d;outline-offset:1px}
+@keyframes easyRollGlow{0%,100%{box-shadow:0 0 0 2px #e8c66d,0 0 8px #f4d78655}50%{box-shadow:0 0 0 3px #ffe4a0,0 0 16px #f4d786aa}}
+@keyframes easyRollShine{0%,12%{left:-55%}67%,100%{left:130%}}
+#matchInfo h2{margin-bottom:8px}#matchInfo .info-event{font-size:15px;line-height:1.35;margin-bottom:12px}#matchInfo details{border:1px solid var(--edge);border-radius:11px;padding:9px 10px;margin:7px 0}#matchInfo summary{font-weight:750;cursor:pointer;padding:7px 0;min-height:40px}#matchInfo .players,#matchInfo .game-log{margin-top:8px}#matchInfo .info-exit{color:#ae2939;border-color:#bb6d70}#matchInfo #close{min-height:60px}
+body[data-motion=off] #roll.roll-attention:not(:disabled),body[data-motion=off] #roll.roll-attention:after{animation:none!important}body[data-motion=off] #roll.roll-attention:after{display:none}
+@media(prefers-reduced-motion:reduce){body.playing #roll.roll-attention:not(:disabled),body.playing #roll.roll-attention:after{animation:none!important}body.playing #roll.roll-attention:after{display:none}}
+@media(orientation:portrait) and (max-width:1000px){body.playing .game-layout .board-wrap,body.board-expanded .game-layout .board-wrap{min-width:0;max-width:calc(var(--play-height,100vh) - var(--dock-height,240px) - 100px);max-width:max(235px,calc(var(--play-height,100vh) - var(--dock-height,240px) - 100px))}body.playing.board-expanded .game-layout .board-wrap{max-width:100%}body.playing header{flex-wrap:nowrap}body.playing #brand{flex:1 1 auto;font-size:15px}body.playing .header-actions{flex-wrap:nowrap;gap:2px}body.playing .header-actions button{margin:0;padding:5px 4px;font-size:12px}body.playing .play-dock .easy-guide{font-size:15px;padding:3px 6px;margin:1px 0}}
+@media(max-width:350px){body.playing .play-dock .game-reactions .emoji-row button{font-size:25px;height:46px;min-height:46px}body.playing .play-dock .action-main .primary{font-size:21px;min-height:70px}body.playing .play-dock .action-line button#dice{width:70px;height:70px;flex-basis:70px}body.playing .play-dock .action-line{min-height:70px}body.playing #brand{font-size:13px}body.playing .header-actions button{font-size:11px;padding:3px}}
+@media(orientation:landscape) and (max-height:680px){body.playing .play-dock .game-reactions .emoji-row button{font-size:25px;min-height:44px;height:44px}body.playing .play-dock .action-main .primary{font-size:21px;min-height:64px}body.playing .play-dock .action-line button#dice{width:65px;height:65px;flex-basis:65px}body.playing .play-dock .action-line{min-height:65px}}
+
+body.playing .play-event-brief{margin:8px auto 0;padding:7px 10px;max-width:560px;border-radius:9px;background:var(--card);color:var(--ink);font-weight:650;font-size:15px;line-height:1.3;text-align:center;overflow-wrap:break-word}
+@media(orientation:portrait) and (max-width:1000px) and (max-height:779px){body.playing .play-event-brief{display:none}}
+@media(orientation:portrait) and (max-width:1000px) and (min-height:780px) and (min-width:351px){body.playing .play-dock .action-line{min-height:94px}body.playing .play-dock .action-line button#dice{width:90px;height:90px;flex-basis:90px;padding:10px;gap:6px}body.playing .play-dock .action-main .primary{min-height:94px;font-size:27px}body.playing .play-dock .game-reactions .emoji-row button{height:59px;min-height:59px;font-size:33px}}
+@media(orientation:landscape) and (max-height:680px){body.playing .play-event-brief{display:none}}
+body.playing .play-dock #roll,body.playing .play-dock #confirmMove{min-height:84px;font-size:25px;padding:8px 4px;line-height:1.12}
+@media(max-width:350px){body.playing .play-dock #roll,body.playing .play-dock #confirmMove{min-height:78px;font-size:21px}}
+@media(orientation:portrait) and (max-width:1000px) and (min-height:780px) and (min-width:351px){body.playing .play-dock #roll,body.playing .play-dock #confirmMove{min-height:94px;font-size:27px}}
+@media(orientation:landscape) and (max-height:680px){body.playing .play-dock #roll,body.playing .play-dock #confirmMove{min-height:64px;font-size:21px}}
+/* The enlarged 3D die must never catch taps aimed at a neighbouring control. */
+body.playing .play-dock #dice .cube-stage,body.playing .play-dock #dice .cube-stage *{pointer-events:none}
+
+/* If the controls and a readable board cannot fit together, allow normal scrolling rather than cover cells. */
+@media(orientation:portrait) and (max-width:1000px){body.playing.play-scroll .play-dock{position:static;margin:6px 0 0;padding-bottom:4px}body.playing.play-scroll main{padding-bottom:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}body.playing.play-scroll .game-layout .board-wrap,body.playing.play-scroll.board-expanded .game-layout .board-wrap{max-width:100%}body.playing.play-scroll #notice{bottom:15px}}
