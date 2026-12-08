@@ -313,3 +313,17 @@ body.compact-lounge .lounge-die-hint{margin:4px 0 0;font-size:11px;line-height:1
 body.compact-lounge .lounge-seat strong{max-height:2.26em;overflow:hidden}
 @media(max-height:700px) and (orientation:portrait){body.compact-lounge .lounge-table{height:144px;min-height:144px;max-height:144px}body.compact-lounge .lounge-wait{margin-bottom:3px}body.compact-lounge .lounge-die-hint{margin-top:3px}body.compact-lounge .lounge125{padding-bottom:5px}body.compact-lounge .lounge-colors{margin-bottom:4px}body.compact-lounge .lounge-social{margin-top:0}}
 @supports(padding:max(0px)){body.compact-lounge header{padding-left:max(54px,calc(env(safe-area-inset-left) + 52px));padding-right:max(54px,calc(env(safe-area-inset-right) + 52px))}body.compact-lounge #menuHome{left:max(6px,env(safe-area-inset-left))}body.compact-lounge #settings{right:max(6px,env(safe-area-inset-right))}body.compact-lounge main{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}}
+
+
+/* V1.27: bigger player names and main start button in the meeting room */
+body.compact-lounge .lounge-seat strong{font-size:15px;line-height:1.08;font-weight:900;letter-spacing:-.02em;text-shadow:0 1px 0 rgba(0,0,0,.28)}
+body.compact-lounge .lounge-seat-status{font-size:12.5px;line-height:1.16;font-weight:700}
+body.compact-lounge .lounge-seat.occupied{box-shadow:0 4px 18px rgba(0,0,0,.12)}
+body.compact-lounge .lounge-seat.online strong{color:#fff8dc}
+body.compact-lounge .lounge-seat.online .lounge-seat-status{color:#d5ffbf}
+body.compact-lounge #start{min-height:62px;font-size:28px;line-height:1.05;font-weight:900;letter-spacing:-.02em;padding:12px 12px;border-radius:14px;box-shadow:0 5px 0 rgba(33,84,60,.65),0 14px 20px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.25)}
+body.compact-lounge #start:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(33,84,60,.65),0 10px 16px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.25)}
+body.compact-lounge #start[disabled]{font-size:24px;opacity:.84}
+@media(max-height:700px){body.compact-lounge .lounge-seat strong{font-size:14px}body.compact-lounge .lounge-seat-status{font-size:11.5px}body.compact-lounge #start{min-height:58px;font-size:26px}}
+@media(max-width:350px){body.compact-lounge .lounge-seat strong{font-size:13px}body.compact-lounge .lounge-seat-status{font-size:11px}body.compact-lounge #start{font-size:23px;min-height:54px}}
+@media(orientation:landscape) and (max-height:550px) and (min-width:560px){body.compact-lounge .lounge-seat strong{font-size:14px}body.compact-lounge #start{min-height:54px;font-size:24px}}
