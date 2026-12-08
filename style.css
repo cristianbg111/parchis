@@ -401,8 +401,8 @@ body[data-world=christmas] .world-ambient span{animation:worldSnow 6.5s linear i
 /* V1.32: turn magnifier, artwork only; preserve hit geometry and original positions. */
 .turn-pawn-art{transform-origin:0 0;transform-box:view-box;transform:scale(1);transition:transform .18s ease-out;pointer-events:none}
 .turn-glow,.turn-glow-outline{opacity:0;transition:opacity .15s}
-.board.roll-ready .turn-pawn-art{animation:turnMagnify 1.65s ease-in-out infinite;transform:scale(var(--turn-scale,1.3))}
-.board.roll-ready .turn-glow{opacity:.9}.board.roll-ready .turn-glow-outline{opacity:1}
+.board.roll-ready .turn-pawn-art,.piece.move-focus .turn-pawn-art{animation:turnMagnify 1.65s ease-in-out infinite;transform:scale(var(--turn-scale,1.3))}
+.board.roll-ready .turn-glow,.piece.move-focus .turn-glow{opacity:.9}.board.roll-ready .turn-glow-outline,.piece.move-focus .turn-glow-outline{opacity:1}
 @keyframes turnMagnify{0%,100%{transform:scale(var(--turn-base,1.1))}50%{transform:scale(var(--turn-scale,1.3))}}
 /* Reactions remain immediately below the dice, with 44 px tap targets where space permits. */
 .game-reactions .emoji-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:480px;margin:auto}
@@ -421,8 +421,8 @@ body.compact-lounge .lounge-social .emoji-row button{width:100%;max-width:none;m
 @keyframes magicFly{0%{transform:translate(-110%,55vh) rotate(-13deg);opacity:0}8%{opacity:1}46%{transform:translate(35vw,15vh) rotate(5deg)}100%{transform:translate(110vw,42vh) rotate(-10deg);opacity:1}}
 @keyframes magicGallop{from{transform:skewX(-11deg)}to{transform:skewX(12deg)}}@keyframes magicBob{to{transform:translateY(-3px)}}@keyframes magicTrail{to{opacity:.35;transform:translateX(-5px)}}@keyframes magicLabel{0%,100%{opacity:0}12%,75%{opacity:1}}
 .magic-still .magic-flake,.magic-still .magic-flyer,.magic-still .magic-name,.magic-still .magic-deer,.magic-still .magic-legs,.magic-still .magic-trail{animation:none!important}.magic-still .magic-flyer{left:50%;top:35%;transform:translateX(-50%)}
-body[data-motion=off] .board.roll-ready .turn-pawn-art{animation:none;transition:none;transform:scale(var(--turn-scale,1.3))}
-@media(prefers-reduced-motion:reduce){.board.roll-ready .turn-pawn-art{animation:none!important;transition:none!important;transform:scale(var(--turn-scale,1.3))}.magic-reaction *{animation:none!important}}
+body[data-motion=off] .board.roll-ready .turn-pawn-art,body[data-motion=off] .piece.move-focus .turn-pawn-art{animation:none;transition:none;transform:scale(var(--turn-scale,1.3))}
+@media(prefers-reduced-motion:reduce){.board.roll-ready .turn-pawn-art,.piece.move-focus .turn-pawn-art{animation:none!important;transition:none!important;transform:scale(var(--turn-scale,1.3))}.magic-reaction *{animation:none!important}}
 
 .easy-guide{padding:.5em .75em;background:#173649;color:white;border-radius:.65em;font-size:1.08rem;font-weight:650;margin:.25em 0}
 .easy-mode .board-actions button,.easy-mode .home button{min-height:48px}
@@ -472,3 +472,9 @@ body.playing[data-world=christmas] .turn{background:#173e39;color:#fff4d7;border
 .house-sparkles{fill:#fff0aa;animation:window-glow 3.2s ease-in-out infinite alternate}
 @keyframes window-glow{from{opacity:.3}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.house-sparkles{animation:none}}
+
+.house-snow{overflow:hidden;pointer-events:none;fill:#fff;opacity:.82}
+.house-snow g{animation:house-snowfall 7s linear infinite}
+@keyframes house-snowfall{0%{transform:translate(0,0)}50%{transform:translate(3px,90px)}100%{transform:translate(0,180px)}}
+body[data-motion=off] .house-snow{display:none}
+@media(prefers-reduced-motion:reduce){.house-snow{display:none}.house-snow g{animation:none}}
