@@ -153,3 +153,6 @@ body.playing .controls{margin-top:0}
 
 /* V1.18 — sala de encuentro */
 .family-lobby #start{min-height:88px;font-size:1.55rem;border-radius:10px;margin-bottom:12px}.family-empty{padding:13px;margin-top:8px;border:2px dashed var(--edge);border-radius:12px;color:var(--muted);font-size:.92rem}.family-lobby #familyCount{font-weight:800}.family-lobby #familyHint{margin:8px 0 15px}
+
+/* V1.19: visible interruption controls also in expanded board mode. */
+.absence-panel{border:2px solid #d59a3d;border-radius:12px;padding:12px;margin:6px 0;background:var(--card);color:var(--ink)}.absence-panel[hidden]{display:none}.absence-panel h2{font-size:1.15rem;margin:0 0 6px}.absence-panel p{font-size:.95rem;line-height:1.35;margin:0 0 5px}.absence-panel button{white-space:normal;overflow-wrap:break-word}.absence-panel .big{font-size:1.05rem;min-height:64px}

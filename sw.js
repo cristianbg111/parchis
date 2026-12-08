@@ -1,7 +1,7 @@
 /* Parchís PepiPimpi: ámbito limitado al repositorio, caché versionada. */
-var CACHE='pipipepi-v1.18';
+var CACHE='pipipepi-v1.21';
 var BASE=self.registration.scope;
-var CORE=['index.html','style.css?v=1.18','engine.js?v=1.18','app.js?v=1.18','family.js?v=1.18','qr.js?v=1.18','firebase-config.js?v=1.18'];
+var CORE=['index.html','style.css?v=1.21','engine.js?v=1.21','app.js?v=1.21','family.js?v=1.21','qr.js?v=1.21','firebase-config.js?v=1.21'];
 var OPTIONAL=['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 function url(p){return new URL(p,BASE).href;}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE.map(function(p){return new Request(url(p),{cache:'reload'});})).then(function(){return Promise.all(OPTIONAL.map(function(p){return c.add(new Request(url(p),{cache:'reload'})).catch(function(err){console.warn('Parchís: recurso opcional',p,err);});}));});}).then(function(){return self.skipWaiting();}));});
