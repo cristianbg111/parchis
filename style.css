@@ -426,13 +426,26 @@ body[data-motion=off] .board.roll-ready .turn-pawn-art,body[data-motion=off] .pi
 
 .easy-guide{padding:.5em .75em;background:#173649;color:white;border-radius:.65em;font-size:1.08rem;font-weight:650;margin:.25em 0}
 .easy-mode .board-actions button,.easy-mode .home button{min-height:48px}
-.cube-stage{position:absolute;inset:12%;perspective:220px;display:grid;place-items:center}
+.cube-stage{position:absolute;top:12%;right:12%;bottom:12%;left:12%;perspective:220px;display:grid;place-items:center}
 #dice.tumbling:has(.cube-stage){background:transparent;box-shadow:none;border-color:transparent;overflow:visible}
-.rolling-cube{position:relative;width:36px;height:36px;transform-style:preserve-3d;animation:ultimate-roll 2s both}
-.cube-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:5px;border:1px solid #bb985b;border-radius:7px;background:linear-gradient(140deg,#fffdfa,#e6cd98);backface-visibility:hidden;box-sizing:border-box}
+.die-flight,.die-orientation{display:block;width:36px;height:36px;position:relative;transform-style:preserve-3d}
+#dice.die-3d{position:relative;overflow:visible;background:transparent;border-color:transparent;box-shadow:none!important;animation:none}
+#dice.die-3d::before{content:"";position:absolute;left:15%;right:15%;bottom:8%;height:13%;border-radius:50%;background:#0005;filter:blur(2px)}
+#dice.die-3d.tumbling .die-flight{animation-name:die-landing;animation-duration:2s;animation-fill-mode:both}
+.cube-face{position:absolute;top:0;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:5px;border:1px solid #bb985b;border-radius:7px;background:linear-gradient(140deg,#fffdfa,#e6cd98);backface-visibility:hidden;box-sizing:border-box}
 .cube-face .pip{background:#38261f;border-radius:50%}
 .side-0{transform:translateZ(18px)}.side-1{transform:rotateY(180deg) translateZ(18px)}.side-2{transform:rotateY(90deg) translateZ(18px)}.side-3{transform:rotateY(-90deg) translateZ(18px)}.side-4{transform:rotateX(90deg) translateZ(18px)}.side-5{transform:rotateX(-90deg) translateZ(18px)}
-@keyframes ultimate-roll{0%{transform:rotateX(-12deg) rotateY(18deg)}30%{transform:translateY(-13px) rotateX(155deg) rotateY(140deg)}54%{transform:rotateX(285deg) rotateY(245deg)}72%{transform:translateY(-5px) rotateX(335deg) rotateY(315deg)}100%{transform:rotateX(350deg) rotateY(370deg)}}
+@keyframes die-landing{
+ 0%{transform:translate(-5px,0) rotateX(-530deg) rotateY(calc(var(--spin) * -445deg))}
+ 27%{transform:translate(-1px,-11px) rotateX(-274deg) rotateY(calc(var(--spin) * -233deg))}
+ 51%{transform:translate(4px,1px) rotateX(-91deg) rotateY(calc(var(--spin) * -82deg))}
+ 67%{transform:translate(2px,-4px) rotateX(-26deg) rotateY(calc(var(--spin) * -24deg))}
+ 78%{transform:translate(0,0) rotateX(7deg) rotateY(calc(var(--spin) * 5deg))}
+ 88%,100%{transform:translate(0,0) rotateX(0deg) rotateY(0deg)}
+}
+.piece.move-focus.chosen .turn-glow-outline{stroke:#fff;stroke-width:1.75}
+@media(prefers-reduced-motion:reduce){#dice.die-3d.tumbling .die-flight{animation:none}}
+
 .victory-burst{position:absolute}.victory-burst b{position:absolute;width:4px;height:12px;border-radius:50%;opacity:0;animation:victory-spark 1.15s ease-out 2}
 @keyframes victory-spark{0%{opacity:0;transform:rotate(var(--angle)) translateY(0)}12%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-84px)}}
 @media(prefers-reduced-motion:no-preference){body:not([data-motion=off]):not([data-quality=light]) .podium-item{animation:podium-rise .65s ease-out both}body:not([data-motion=off]):not([data-quality=light]) .impact-capture .move-celebration{animation:podium-rise .4s ease-out both}@keyframes podium-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
