@@ -1,7 +1,7 @@
 /* Parchís PepiPimpi: ámbito limitado al repositorio, caché versionada. */
-var CACHE='pipipepi-v2.4';
+var CACHE='pipipepi-v2.5';
 var BASE=self.registration.scope;
-var CORE=['navidad-0.jpg','navidad-1.jpg','navidad-2.jpg','navidad-3.jpg','index.html','experience.js?v=2.4','style.css?v=2.4','engine.js?v=2.4','app.js?v=2.4','family.js?v=2.4','qr.js?v=2.4','firebase-config.js?v=2.4'];
+var CORE=['navidad-0.jpg','navidad-1.jpg','navidad-2.jpg','navidad-3.jpg','index.html','experience.js?v=2.5','style.css?v=2.5','engine.js?v=2.5','app.js?v=2.5','family.js?v=2.5','qr.js?v=2.5','firebase-config.js?v=2.5'];
 var OPTIONAL=['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','awake.mp4','awake.webm'];
 function url(p){return new URL(p,BASE).href;}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE.map(function(p){return new Request(url(p),{cache:'reload'});})).then(function(){return Promise.all(OPTIONAL.map(function(p){return c.add(new Request(url(p),{cache:'reload'})).catch(function(err){console.warn('Parchís: recurso opcional',p,err);});}));});}).then(function(){return self.skipWaiting();}));});
