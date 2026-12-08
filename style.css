@@ -423,3 +423,52 @@ body.compact-lounge .lounge-social .emoji-row button{width:100%;max-width:none;m
 .magic-still .magic-flake,.magic-still .magic-flyer,.magic-still .magic-name,.magic-still .magic-deer,.magic-still .magic-legs,.magic-still .magic-trail{animation:none!important}.magic-still .magic-flyer{left:50%;top:35%;transform:translateX(-50%)}
 body[data-motion=off] .board.roll-ready .turn-pawn-art{animation:none;transition:none;transform:scale(var(--turn-scale,1.3))}
 @media(prefers-reduced-motion:reduce){.board.roll-ready .turn-pawn-art{animation:none!important;transition:none!important;transform:scale(var(--turn-scale,1.3))}.magic-reaction *{animation:none!important}}
+
+.easy-guide{padding:.5em .75em;background:#173649;color:white;border-radius:.65em;font-size:1.08rem;font-weight:650;margin:.25em 0}
+.easy-mode .board-actions button,.easy-mode .home button{min-height:48px}
+.cube-stage{position:absolute;inset:12%;perspective:220px;display:grid;place-items:center}
+#dice.tumbling:has(.cube-stage){background:transparent;box-shadow:none;border-color:transparent;overflow:visible}
+.rolling-cube{position:relative;width:36px;height:36px;transform-style:preserve-3d;animation:ultimate-roll 2s both}
+.cube-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:5px;border:1px solid #bb985b;border-radius:7px;background:linear-gradient(140deg,#fffdfa,#e6cd98);backface-visibility:hidden;box-sizing:border-box}
+.cube-face .pip{background:#38261f;border-radius:50%}
+.side-0{transform:translateZ(18px)}.side-1{transform:rotateY(180deg) translateZ(18px)}.side-2{transform:rotateY(90deg) translateZ(18px)}.side-3{transform:rotateY(-90deg) translateZ(18px)}.side-4{transform:rotateX(90deg) translateZ(18px)}.side-5{transform:rotateX(-90deg) translateZ(18px)}
+@keyframes ultimate-roll{0%{transform:rotateX(-12deg) rotateY(18deg)}30%{transform:translateY(-13px) rotateX(155deg) rotateY(140deg)}54%{transform:rotateX(285deg) rotateY(245deg)}72%{transform:translateY(-5px) rotateX(335deg) rotateY(315deg)}100%{transform:rotateX(350deg) rotateY(370deg)}}
+.victory-burst{position:absolute}.victory-burst b{position:absolute;width:4px;height:12px;border-radius:50%;opacity:0;animation:victory-spark 1.15s ease-out 2}
+@keyframes victory-spark{0%{opacity:0;transform:rotate(var(--angle)) translateY(0)}12%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-84px)}}
+@media(prefers-reduced-motion:no-preference){body:not([data-motion=off]):not([data-quality=light]) .podium-item{animation:podium-rise .65s ease-out both}body:not([data-motion=off]):not([data-quality=light]) .impact-capture .move-celebration{animation:podium-rise .4s ease-out both}@keyframes podium-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+#dice.tumbling{position:relative}
+#dice .cube-face{border-radius:7px}
+body[data-quality=ultra] .themed-pawn{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+
+/* Controles de partida: las fichas y las reacciones comparten una bandeja. */
+body.playing .game-reactions,body.playing.board-expanded .game-reactions{display:block!important}
+body.playing .game-reactions .emoji-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:none}
+body.playing .game-reactions .emoji-row button{min-width:0;width:100%;margin:0}
+body.playing .play-dock{background:#123d3c;color:#fff4d9;border:1px solid #bd985a;border-radius:13px;padding:4px;box-shadow:0 3px 12px #17292338}
+body.playing .play-dock .board-actions,body.playing .play-dock .game-reactions{background:transparent;color:inherit;border:0;box-shadow:none;margin:0;padding:3px}
+body.playing .play-dock .action-hint,body.playing .play-dock .action-status{color:#fff4d9}
+body.playing .play-dock .reaction-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body.playing .play-dock .emoji-row button{background:linear-gradient(#25504f,#103536);color:#fff;border:1px solid #6c8374;border-radius:9px}
+body.playing .play-dock .move-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.playing[data-world=christmas]{background:radial-gradient(ellipse at top,#205854,#082c2a 65%);background-attachment:fixed}
+body.playing[data-world=christmas] header{background:#123b38;color:#ffe7b0;border-bottom:1px solid #ad8e53}
+body.playing[data-world=christmas] .board-wrap{background:#53331e;border:3px ridge #ddaf67;border-radius:8px;box-shadow:0 3px 0 #442a16,0 6px 12px #03191888}
+body.playing[data-world=christmas] .board-wrap .scene,body.playing[data-world=christmas] .world-ambient{display:none}
+body.playing[data-world=christmas] .turn{background:#173e39;color:#fff4d7;border:1px solid #c7a361}
+.christmas-train{position:absolute;top:2%;left:0;pointer-events:none;z-index:5;animation:little-train 1.65s linear both}
+@keyframes little-train{from{left:100%}to{left:-25%}}
+@media(prefers-reduced-motion:reduce){.christmas-train{display:none}}
+@media(orientation:portrait) and (max-width:1000px){
+ body.playing .play-dock{position:fixed;left:4px;right:4px;bottom:0;z-index:12;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+ body.playing main{padding-bottom:calc(var(--dock-height,210px) + 10px)}
+ body.playing .game-layout .board-wrap,body.board-expanded .game-layout .board-wrap{min-width:0;width:100%;max-width:calc(var(--play-height,100vh) - var(--dock-height,210px) - 100px)}
+ body.playing .play-dock .emoji-row button{min-height:40px;height:40px}
+ body.playing #notice{bottom:calc(var(--dock-height,210px) + 5px)}
+}
+@media(orientation:landscape) and (max-height:680px){
+ body.playing .play-dock .emoji-row button{height:35px;min-height:35px}
+ body.playing .play-dock .easy-guide{margin:0;padding:2px}
+}
+.house-sparkles{fill:#fff0aa;animation:window-glow 3.2s ease-in-out infinite alternate}
+@keyframes window-glow{from{opacity:.3}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.house-sparkles{animation:none}}
