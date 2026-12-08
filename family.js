@@ -1,6 +1,6 @@
 /* V1.18: public family matchmaking. Every operation runs inside a room transaction. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./engine.js'));else root.PipiFamily=factory(root.PipiEngine);})(this,function(E){'use strict';
-var GRACE=60000,TTL=120000,CODES='23456789'.split('').map(function(c){return 'FAMLYMEET22'+c;});
+var GRACE=120000,TTL=120000,CODES='23456789'.split('').map(function(c){return 'FAMLYMEET22'+c;});
 function isCode(c){return CODES.indexOf(c)>=0;}
 function copy(r){return JSON.parse(JSON.stringify(r));}
 function fresh(r,id,t){var p=r.players[id];return !!p&&!p.bot&&typeof p.familySeen==='number'&&t-p.familySeen<TTL;}

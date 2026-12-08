@@ -1,7 +1,7 @@
 /* Parchís PepiPimpi: ámbito limitado al repositorio, caché versionada. */
-var CACHE='pipipepi-v1.30';
+var CACHE='pipipepi-v1.32';
 var BASE=self.registration.scope;
-var CORE=['index.html','experience.js?v=1.30','style.css?v=1.30','engine.js?v=1.30','app.js?v=1.30','family.js?v=1.30','qr.js?v=1.30','firebase-config.js?v=1.30'];
+var CORE=['index.html','experience.js?v=1.32','style.css?v=1.32','engine.js?v=1.32','app.js?v=1.32','family.js?v=1.32','qr.js?v=1.32','firebase-config.js?v=1.32'];
 var OPTIONAL=['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','awake.mp4','awake.webm'];
 function url(p){return new URL(p,BASE).href;}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE.map(function(p){return new Request(url(p),{cache:'reload'});})).then(function(){return Promise.all(OPTIONAL.map(function(p){return c.add(new Request(url(p),{cache:'reload'})).catch(function(err){console.warn('Parchís: recurso opcional',p,err);});}));});}).then(function(){return self.skipWaiting();}));});
