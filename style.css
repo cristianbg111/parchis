@@ -234,3 +234,16 @@ body[data-scene=night] .scene-back::after{right:14px;top:14px;width:68px;height:
 @keyframes sparkDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:730px){.board-wrap.deluxe-scene{padding:6px;border-radius:22px}.reaction-layer{top:9%}.scene-front::after{width:88px;height:42px}}
 @media(prefers-reduced-motion:reduce){.board-wrap.deluxe-scene::before,.board-wrap.deluxe-scene::after,.scene,.dice.tumbling,.impact-capture,.impact-home{animation:none!important}}
+
+/* V1.24: board artwork is rendered directly inside the SVG, not an overlay. */
+body[data-scene=classic]{--sceneA:#487880;--sceneB:#143345;--sceneGlow:#e7f2e7;--sceneAccent:#e8c273}
+body.playing .board-wrap.deluxe-scene{width:100%;padding:0;border-radius:8px;box-shadow:0 3px 0 #092836,0 6px 0 #b48b4b,0 11px 18px rgba(0,0,0,.24);background:var(--sceneB,#143345)}
+body.playing .board-wrap.deluxe-scene .board{border-radius:8px;filter:none}
+body.playing .board-wrap.deluxe-scene::before,body.playing .board-wrap.deluxe-scene::after,body.playing .deluxe-scene .scene{display:none}
+body[data-scene=classic] .board-card{background:linear-gradient(180deg,#d9e8e4,var(--card));}
+.house-active{animation:houseGlow 2.5s ease-in-out infinite}
+@keyframes houseGlow{50%{stroke-opacity:.55}}
+body[data-quality=light] .house-active{animation:none}
+body[data-quality=light] .board-wrap{filter:none;box-shadow:none}
+body[data-quality=ultra] .board-wrap.deluxe-scene{filter:none;box-shadow:0 3px 0 #092836,0 6px 0 #b48b4b,0 12px 22px rgba(0,0,0,.3),0 0 12px rgba(235,195,103,.32)}
+@media(prefers-reduced-motion:reduce){.house-active{animation:none!important}}
